@@ -10,6 +10,8 @@
 
 # testing
 /coverage
+/playwright-report/
+/test-results*/
 
 # next.js
 /.next/
@@ -21,6 +23,7 @@
 # miscellaneous
 .DS_Store
 *.pem
+/.codex/
 
 # debug
 npm-debug.log*
