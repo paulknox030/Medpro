@@ -1,29 +1,192 @@
-* {
+/*
+ * MedPro Mailback V1 token contract.
+ * [V] verified MedPro pattern
+ * [P] proposed V1 value, not an official brand standard
+ * [N] new Mailback-specific semantic role
+ */
+:root {
+  --medpro-observed-teal-900: #08444f; /* [V] UI-E-002 */
+  --medpro-observed-green-500: #77bd43; /* [V] UI-E-002 */
+  --medpro-observed-green-logo: #76ba3d; /* [V] UI-E-003; asset-owned */
+  --medpro-observed-teal-600: #00839b; /* [V] UI-E-002 */
+  --medpro-observed-blue-500: #0274be; /* [V] UI-E-002 */
+  --medpro-observed-gray-700: #808285; /* [V] UI-E-002 */
+  --medpro-observed-gray-logo: #787878; /* [V] UI-E-003 */
+  --medpro-observed-red-a: #e80000; /* [I] UI-E-002 */
+  --medpro-observed-red-b: #d34927; /* [I] UI-E-002 */
+  --medpro-observed-red-c: #a90707; /* [I] UI-E-002 */
+  --medpro-observed-green-light: #91c864; /* [I] UI-E-002 */
+
+  --color-brand-primary: var(--medpro-observed-teal-900); /* [V] */
+  --color-brand-accent: var(--medpro-observed-green-500); /* [V] */
+  --color-brand-accent-alt: var(--medpro-observed-teal-600); /* [V] */
+  --color-focus-ring: var(--medpro-observed-green-500); /* [V] */
+  --color-text-body: #4d4d4d; /* [P] accessibility normalization */
+  --color-text-strong: #29383b; /* [P] */
+  --color-text-on-brand: #ffffff; /* [P] */
+  --color-text-muted: var(--medpro-observed-gray-700); /* [V], >=16px only */
+  --color-surface: #ffffff; /* [V] */
+  --color-surface-alt: #f5f5f5; /* [V] */
+  --color-surface-brand-soft: #edf5f4; /* [P] */
+  --color-surface-error-soft: #fff4f2; /* [P] */
+  --color-border: #e6e6e6; /* [V] */
+  --color-border-strong: #b9c7c9; /* [P] */
+  --color-success: #5a9f3d; /* [P], AA-normalized source token */
+  --color-warning: #b3760a; /* [P], brand approval required */
+  --color-error: #c0392b; /* [P], AA-normalized source token */
+  --color-overlay: rgba(8, 68, 79, 0.48); /* [P] */
+
+  /* Poppins is referenced but not bundled pending license approval. */
+  --font-family-primary: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif; /* [V] */
+  --font-size-h1: clamp(2rem, 1.7rem + 1.6vw, 3.125rem); /* [V] */
+  --font-size-h2: clamp(1.6875rem, 1.5rem + 1vw, 2.5rem); /* [V] */
+  --font-size-h3: clamp(1.125rem, 1rem + 0.4vw, 1.375rem); /* [V] */
+  --font-size-eyebrow: clamp(0.75rem, 0.7rem + 0.15vw, 0.875rem); /* [V] */
+  --font-size-body: 1rem; /* [V] */
+  --font-size-small: 0.875rem; /* [V] */
+  --font-size-lead: 1.125rem; /* [P] */
+  --font-size-small: 0.875rem; /* [V] */
+  --line-height-heading: 1.08; /* [V] */
+  --line-height-body: 1.6; /* [P] */
+  --line-height-control: 1.25; /* [P] */
+  --font-weight-regular: 400; /* [P] */
+  --font-weight-medium: 600; /* [P] */
+  --font-weight-bold: 700; /* [P] */
+  --letter-spacing-button: 0.035em; /* [V] */
+  --letter-spacing-eyebrow: 0.1em; /* [P] */
+  --text-transform-eyebrow: uppercase; /* [V] */
+
+  --space-1: 4px; /* [P] */
+  --space-2: 8px; /* [V] */
+  --space-3: 12px; /* [P] */
+  --space-4: 16px; /* [V] */
+  --space-5: 24px; /* [V] */
+  --space-6: 32px; /* [P] */
+  --space-7: 48px; /* [P] */
+  --space-8: 64px; /* [P] */
+  --space-9: 96px; /* [P] */
+
+  --container-max-width: 1200px; /* [V] */
+  --reading-max-width: 760px; /* [P], Section 13 */
+  --gutter-mobile: 24px; /* [P] */
+  --gutter-desktop: 40px; /* [P] */
+  --touch-target-min: 44px; /* [P] */
+  --header-logo-width: 198px; /* [P], source aspect ratio */
+  --drawer-max-width: 360px; /* [P] */
+  --dialog-max-width: 32rem; /* [P] */
+  --lead-max-width: 44rem; /* [P] */
+  --footer-copy-max-width: 42rem; /* [P] */
+  --header-min-height: 5rem; /* [P] */
+  --textarea-min-height: 8rem; /* [P] */
+  --control-indicator-size: 1.25rem; /* [P] */
+  --icon-size-md: 2rem; /* [P] */
+  --offscreen-distance: -10rem; /* [P] */
+  --breakpoint-mobile-max: 479px; /* [V] UI-E-002 */
+  --breakpoint-large-mobile-max: 767px; /* [V] UI-E-002 */
+  --breakpoint-tablet-max: 979px; /* [V] UI-E-002 */
+  --breakpoint-desktop-min: 980px; /* [V] UI-E-002 */
+
+  --radius-sm: 4px; /* [P] */
+  --radius-md: 8px; /* [V] */
+  --radius-lg: 16px; /* [P] */
+  --radius-full: 50%; /* [V] */
+  --border-width-default: 1px; /* [V] */
+  --border-width-emphasis: 2px; /* [P] */
+  --border-width-accent: 4px; /* [P] */
+  --border-width-status: 6px; /* [P] */
+  --shadow-hover: 0 3px 12px rgba(28, 207, 219, 0.15); /* [V] */
+  --shadow-prominent: 0 3px 24px rgba(0, 58, 75, 0.2); /* [V] */
+
+  --z-header: 100; /* [P] */
+  --z-modal: 1000; /* [P] */
+  --z-toast: 1100; /* [P] */
+  --duration-micro: 200ms; /* [V] */
+  --duration-panel: 300ms; /* [V] */
+  --easing-default: ease-in-out; /* [V] */
+  --focus-outline: 2px solid var(--color-focus-ring); /* [P] */
+  --focus-outline-offset: 2px; /* [P] */
+  --focus-contrast-shadow: 0 0 0 4px var(--color-brand-primary); /* [P] */
+  --disabled-opacity: 0.5; /* [P] */
+
+  --mailback-fitcheck-progress-fill: var(--color-brand-accent); /* [N] */
+  --mailback-selection-active: var(--color-brand-primary); /* [N] */
+  --mailback-uncertain-banner-bg: #fdf3e7; /* [N], approval required */
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html,
 body {
-  margin: 0;
+  min-width: 0;
   min-height: 100%;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: #f7f8fa;
-  color: #172033;
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-wrap: break-word;
+  background: var(--color-surface);
+  color: var(--color-text-body);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
 }
 
-main {
-  display: grid;
-  min-height: 100vh;
-  padding: 1.5rem;
-  place-items: center;
-  text-align: center;
+body:has(dialog[open]) {
+  overflow: hidden;
 }
 
-h1 {
-  margin: 0;
-  font-size: clamp(2rem, 8vw, 4rem);
-  line-height: 1.1;
+a {
+  color: var(--color-brand-primary);
+  text-decoration-thickness: var(--border-width-default);
+  text-underline-offset: var(--space-1);
+}
+
+a:hover {
+  color: var(--color-brand-accent-alt);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-outline-offset);
+  box-shadow: var(--focus-contrast-shadow);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+    box-shadow: none;
+  }
 }

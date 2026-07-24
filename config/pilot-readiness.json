@@ -1,0 +1,124 @@
+{
+  "recordVersion": "MB-PILOT-READINESS-001",
+  "specVersion": "MB-BUILD-001",
+  "fitLogicVersion": "MB-FIT-001",
+  "copyVersion": "MB-COPY-001",
+  "intake": {
+    "endpointUrl": "",
+    "endpointTestReference": "",
+    "notificationDestination": "",
+    "notificationTestReference": "",
+    "owner": "",
+    "backupOwner": "",
+    "escalationPath": ""
+  },
+  "destinations": {
+    "supportUrl": "",
+    "contactUrl": "",
+    "corporateUrl": "",
+    "verifiedAt": "",
+    "verificationEvidenceRef": ""
+  },
+  "policies": {
+    "consentApprovalRef": "",
+    "privacyPolicyRef": "",
+    "retentionPolicyRef": "",
+    "deletionPolicyRef": "",
+    "incidentResponsePolicyRef": ""
+  },
+  "measurement": {
+    "dashboardUrl": "",
+    "dashboardTestReference": "",
+    "rowLevelPiiDisabled": false,
+    "analyticsTransportApproved": false
+  },
+  "pilot": {
+    "cohortDefinition": "",
+    "participantCap": 0,
+    "duration": "",
+    "stopOwner": "",
+    "stopConditions": [
+      {
+        "id": "SAFETY_CRITICAL_MISROUTE",
+        "owner": "",
+        "action": ""
+      },
+      {
+        "id": "UNSUPPORTED_CLAIM",
+        "owner": "",
+        "action": ""
+      },
+      {
+        "id": "PII_LEAK",
+        "owner": "",
+        "action": ""
+      },
+      {
+        "id": "DEAD_INTAKE_QUEUE",
+        "owner": "",
+        "action": ""
+      },
+      {
+        "id": "OPERATIONAL_OVERLOAD",
+        "owner": "",
+        "action": ""
+      }
+    ]
+  },
+  "decisions": {
+    "O-01": {
+      "status": "open",
+      "namedApprovers": [],
+      "evidenceRef": "",
+      "approvedAt": ""
+    },
+    "O-02": {
+      "status": "open",
+      "namedApprovers": [],
+      "evidenceRef": "",
+      "approvedAt": ""
+    },
+    "O-03": {
+      "status": "open",
+      "namedApprovers": [],
+      "evidenceRef": "",
+      "approvedAt": ""
+    },
+    "O-04": {
+      "status": "open",
+      "namedApprovers": [],
+      "evidenceRef": "",
+      "approvedAt": ""
+    },
+    "O-05": {
+      "status": "open",
+      "namedApprovers": [],
+      "evidenceRef": "",
+      "approvedAt": ""
+    },
+    "O-06": {
+      "status": "open",
+      "namedApprovers": [],
+      "evidenceRef": "",
+      "approvedAt": ""
+    },
+    "O-07": {
+      "status": "open",
+      "namedApprovers": [],
+      "evidenceRef": "",
+      "approvedAt": ""
+    },
+    "O-08": {
+      "status": "open",
+      "namedApprovers": [],
+      "evidenceRef": "",
+      "approvedAt": ""
+    },
+    "O-09": {
+      "status": "open",
+      "namedApprovers": [],
+      "evidenceRef": "",
+      "approvedAt": ""
+    }
+  }
+}

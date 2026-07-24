@@ -1,7 +1,5 @@
+import { redirect } from "next/navigation";
+
 export default function Home() {
-  return (
-    <main>
-      <h1>MedPro Mailback</h1>
-    </main>
-  );
+  redirect("/mailback");
 }

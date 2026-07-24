@@ -3,9 +3,20 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "tsx scripts/pilot-readiness-gate.ts --environment development",
     "dev": "next dev",
+    "prebuild": "tsx scripts/pilot-readiness-gate.ts --environment production",
     "build": "next build",
-    "start": "next start"
+    "prestart": "tsx scripts/pilot-readiness-gate.ts --environment production",
+    "start": "next start",
+    "pilot:gate": "tsx scripts/pilot-readiness-gate.ts --environment development",
+    "quality:unit": "vitest run quality/unit",
+    "quality:static": "tsx scripts/run-static-quality.ts",
+    "quality:traceability": "vitest run quality/meta",
+    "quality:isolated": "npm run pilot:gate && npm run quality:unit && npm run quality:static && npm run quality:traceability",
+    "quality:integration:status": "tsx scripts/integration-readiness.ts",
+    "quality:integration": "playwright test",
+    "quality:gate": "npm run quality:isolated && npm run quality:integration"
   },
   "dependencies": {
     "next": "16.2.11",
@@ -13,9 +24,13 @@
     "react-dom": "19.2.8"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.54.1",
     "@types/node": "^26.1.1",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
-    "typescript": "^5.9.3"
+    "tsx": "^4.20.3",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
   }
 }
