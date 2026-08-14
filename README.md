@@ -1,8 +1,17 @@
 # MedPro Mailback
 
-MedPro Mailback V1 is a five-route, mobile-first guided fit-and-intake
-prototype. It defaults to isolated demo behavior: live intake and analytics are
-disabled unless the pilot-readiness gate is explicitly satisfied.
+MedPro Mailback V1 is a six-route, mobile-first guided fit, intake, and
+post-quote experience. It defaults to isolated demo behavior: live intake and
+analytics are disabled unless the pilot-readiness gate is explicitly
+satisfied.
+
+## Product documentation
+
+See the
+[Executive Product and Development Rollup](docs/MEDPRO_MAILBACK_EXECUTIVE_PRODUCT_ROLLUP.md)
+for the complete user-facing description of the guided journey, post-quote
+experience, request workflow, safeguards, deployment state, and launch
+requirements.
 
 ## Local development
 
